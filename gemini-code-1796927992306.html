@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mito e Verdade — Processos Biológicos</title>
+  <style>
+    :root {
+      --roxo: #6d3fa6;
+      --roxo-escuro: #4b2678;
+      --roxo-claro: #f3ecfc;
+      --verde: #3b9448;
+      --verde-claro: #e9f7eb;
+      --vermelho: #b83227;
+      --vermelho-claro: #fdeceb;
+      --fundo: #f5f6fa;
+      --texto: #1e2229;
+      --borda: #dfe3ec;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--texto);
+      background: linear-gradient(135deg, #e9f7eb 0%, #f5f6fa 50%, #f3ecfc 100%);
+    }
+
+    .card {
+      width: 100%;
+      max-width: 590px;
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 12px 30px rgba(20, 24, 38, 0.09);
+      border-top: 7px solid var(--roxo);
+    }
+
+    .capa {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: linear-gradient(135deg, #f7fcf8, #f5effc);
+      border: 2px solid #e5dff0;
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+    }
+
+    .capa-texto { text-align: left; }
+
+    .capa-titulo {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 900;
+      line-height: 1.1;
+      color: var(--roxo-escuro);
+    }
+
+    .capa-titulo span { color: var(--verde); }
+
+    .capa-sub {
+      display: inline-block;
+      margin-top: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #1f4d26;
+      background: var(--verde-claro);
+    }
+
+    .topo {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 0.85rem;
+    }
+
+    .pill-roxo {
+      background: var(--roxo-claro);
+      color: var(--roxo);
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .pill-verde {
+      background: var(--verde-claro);
+      color: var(--verde);
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .seletor-tema {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .btn-tema {
+      padding: 9px 10px;
+      font-size: 0.84rem;
+      border-radius: 10px;
+      border: 2px solid var(--borda);
+      background: #fafafa;
+      color: #3a3f47;
+    }
+
+    .btn-tema.ativo-fem {
+      background: var(--roxo-claro);
+      border-color: var(--roxo);
+      color: var(--roxo-escuro);
+    }
+
+    .btn-tema.ativo-masc {
+      background: var(--verde-claro);
+      border-color: var(--verde);
+      color: #1b5e20;
+    }
+
+    .campo { margin-bottom: 10px; }
+
+    label {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 2px solid var(--borda);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    input:focus { border-color: var(--roxo); }
+
+    .grade-2 {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 440px) {
+      .grade-2 { grid-template-columns: 1fr; }
+    }
+
+    .erro-msg {
+      min-height: 18px;
+      margin-bottom: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--vermelho);
+    }
+
+    button {
+      border: none;
+      border-radius: 11px;
+      padding: 13px 16px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-roxo {
+      width: 100%;
+      background: var(--roxo);
+      color: #fff;
+    }
+
+    .btn-roxo:hover:not(:disabled) { background: var(--roxo-escuro); }
+
+    .caixa-carta {
+      background: #fafbfe;
+      border: 2px solid var(--borda);
+      border-radius: 14px;
+      padding: 20px 16px;
+      min-height: 105px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 1.1rem;
+      font-weight: 600;
+      line-height: 1.4;
+      margin: 10px 0 16px;
+    }
+
+    .botoes-resposta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .btn-mito {
+      background: var(--verde-claro);
+      color: var(--verde);
+      border: 2px solid var(--verde);
+    }
+
+    .btn-verdade {
+      background: var(--roxo-claro);
+      color: var(--roxo);
+      border: 2px solid var(--roxo);
+    }
+
+    .feedback {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 11px;
+      font-size: 0.93rem;
+      line-height: 1.45;
+    }
+
+    .feedback.acerto {
+      display: block;
+      background: var(--verde-claro);
+      color: #174c20;
+      border-left: 5px solid var(--verde);
+    }
+
+    .feedback.erro {
+      display: block;
+      background: var(--vermelho-claro);
+      color: #6f1d16;
+      border-left: 5px solid var(--vermelho);
+    }
+
+    .placar {
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--roxo);
+      text-align: center;
+      margin: 8px 0;
+    }
+
+    .equipe-box {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--roxo-claro), var(--verde-claro));
+      border: 1px solid #dcd5ea;
+      text-align: center;
+    }
+
+    .equipe-box h3 {
+      margin: 0 0 8px;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      color: var(--roxo-escuro);
+    }
+
+    .lista-nomes {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+
+    @media (max-width: 480px) {
+      .lista-nomes { grid-template-columns: 1fr; }
+    }
+
+    .lista-nomes li {
+      background: #fff;
+      border-radius: 8px;
+      padding: 7px 9px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      border: 1px solid rgba(109, 63, 166, 0.15);
+    }
+
+    .historico {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 12px;
+      background: #fafafa;
+      border: 1px solid var(--borda);
+      font-size: 0.84rem;
+    }
+
+    .historico h3 {
+      margin: 0 0 6px;
+      font-size: 0.88rem;
+      color: var(--roxo);
+    }
+
+    .historico ul {
+      margin: 0;
+      padding-left: 18px;
+      max-height: 110px;
+      overflow-y: auto;
+    }
+
+    .rodape-acoes {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-neutro {
+      background: #eceef3;
+      color: #2b2f36;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <!-- TELA 1: CAPA + CADASTRO -->
+    <div id="telaInicio">
+      <div class="capa">
+        <div class="capa-texto">
+          <div style="font-weight:800; font-size:1.1rem; margin-bottom:2px;">
+            <span style="color:#6d3fa6;">♀</span> <span style="color:#3b9448;">♂</span>
+          </div>
+          <h1 class="capa-titulo">MITO E <span>VERDADE</span></h1>
+          <div class="capa-sub">Processos Biológicos • 13 a 17 anos</div>
+        </div>
+        <svg width="78" height="48" viewBox="0 0 110 58" fill="none" aria-hidden="true">
+          <path d="M36 20C24 12 12 15 10 24" stroke="#6d3fa6" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M74 20C86 12 98 15 100 24" stroke="#6d3fa6" stroke-width="3.5" stroke-linecap="round"/>
+          <ellipse cx="14" cy="29" rx="7" ry="5" fill="#f3ecfc" stroke="#6d3fa6" stroke-width="2.5"/>
+          <ellipse cx="96" cy="29" rx="7" ry="5" fill="#f3ecfc" stroke="#6d3fa6" stroke-width="2.5"/>
+          <path d="M36 18H74L64 39H46L36 18Z" fill="#dfd0f5" stroke="#6d3fa6" stroke-width="3" stroke-linejoin="round"/>
+          <rect x="49" y="39" width="12" height="14" rx="3" fill="#f3ecfc" stroke="#6d3fa6" stroke-width="2.5"/>
+        </svg>
+      </div>
+
+      <div class="topo">
+        <span class="pill-roxo" id="pillTemaInicio">Tema: Sistema Masculino</span>
+        <span class="pill-verde" id="contadorInicio">Jogadores: 0</span>
+      </div>
+
+      <label>Escolha o baralho de cartas</label>
+      <div class="seletor-tema">
+        <button type="button" class="btn-tema ativo-masc" id="btnTemaMasc" onclick="selecionarTema('MASCULINO')">
+          ♂ Sistema Masculino (10)
+        </button>
+        <button type="button" class="btn-tema" id="btnTemaFem" onclick="selecionarTema('FEMININO')">
+          ♀ Sistema Feminino (10)
+        </button>
+      </div>
+
+      <form id="formInicio" onsubmit="iniciarJogo(event)">
+        <div class="campo">
+          <label for="campoNome">Nome</label>
+          <input id="campoNome" type="text" placeholder="Digite seu nome" required />
+        </div>
+        <div class="grade-2">
+          <div class="campo">
+            <label for="campoIdade">Idade</label>
+            <input id="campoIdade" type="number" min="1" max="120" placeholder="13 a 17" required />
+          </div>
+          <div class="campo">
+            <label for="campoEmail">E-mail</label>
+            <input id="campoEmail" type="email" placeholder="seuemail@exemplo.com" required />
+          </div>
+        </div>
+        <div class="erro-msg" id="erroMsg"></div>
+        <button type="submit" class="btn-roxo">Iniciar jogo →</button>
+      </form>
+    </div>
+
+    <!-- TELA 2: JOGO -->
+    <div id="telaJogo" style="display: none;">
+      <div class="topo">
+        <span class="pill-roxo" id="labelJogador">Jogador: —</span>
+        <span id="labelProgresso">Carta 1 de 10</span>
+        <span class="pill-verde" id="labelPontos">Pontos: 0</span>
+      </div>
+
+      <h2 id="tituloJogoTema" style="margin:0; font-size:1.15rem;">Mito ou Verdade? • Sistema Masculino</h2>
+      <div class="caixa-carta" id="textoCarta"></div>
+
+      <div class="botoes-resposta">
+        <button type="button" class="btn-mito" id="btnMito" onclick="responderCarta('MITO')">Mito</button>
+        <button type="button" class="btn-verdade" id="btnVerdade" onclick="responderCarta('VERDADE')">Verdade</button>
+      </div>
+
+      <div class="feedback" id="caixaFeedback"></div>
+      <button type="button" class="btn-roxo" id="btnProxima" style="display:none; margin-top:12px;" onclick="avancarCarta()">Próxima carta →</button>
+    </div>
+
+    <!-- TELA 3: FINAL + APRESENTAÇÃO -->
+    <div id="telaFinal" style="display: none;">
+      <div class="topo">
+        <span class="pill-roxo">Resultado Final</span>
+        <span class="pill-verde" id="contadorFinal">Total de jogadores: 0</span>
+      </div>
+
+      <p id="dadosJogadorFinal" style="text-align:center; margin:6px 0 0; font-weight:700;"></p>
+      <div class="placar" id="placarFinal">0 / 100 pts</div>
+      <p id="mensagemFinal" style="text-align:center; margin:0 0 10px; font-size:0.92rem; color:#5a606a;"></p>
+
+      <div class="equipe-box">
+        <h3>Apresentação do Trabalho</h3>
+        <ul class="lista-nomes">
+          <li>Ana Laura Porciuncula Lopes</li>
+          <li>Gabriela de Araújo</li>
+          <li>Julia da Silva Basler</li>
+          <li>Luiza Soledar Gonçalves</li>
+          <li>Mariana de Araújo Marques</li>
+          <li>Victoria Andrade da Silva</li>
+        </ul>
+      </div>
+
+      <div class="historico">
+        <h3>Jogadores registrados neste navegador</h3>
+        <ul id="listaHistorico"></ul>
+      </div>
+
+      <div class="rodape-acoes">
+        <button type="button" class="btn-roxo" onclick="novoJogador()">Novo jogador</button>
+        <button type="button" class="btn-neutro" onclick="zerarContador()">Zerar contador</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "jogo_srf_srm_mito_verdade_v1";
+
+    const CARTAS_MASCULINO = [
+      { texto: "Os testículos produzem espermatozoides e o hormônio testosterona.", resposta: "VERDADE", explicacao: "Verdade: os testículos produzem espermatozoides (nos túbulos seminíferos) e liberam testosterona." },
+      { texto: "O corpo masculino já produz espermatozoides maduros desde o nascimento.", resposta: "MITO", explicacao: "Mito: a produção de espermatozoides geralmente começa na puberdade, não no nascimento." },
+      { texto: "O epidídimo é onde os espermatozoides amadurecem e ganham capacidade de movimento.", resposta: "VERDADE", explicacao: "Verdade: no epidídimo, os espermatozoides passam por maturação, ganham mobilidade e ficam armazenados." },
+      { texto: "O escroto não tem relação com a temperatura dos testículos.", resposta: "MITO", explicacao: "Mito: o escroto ajuda a manter a temperatura adequada para a produção de espermatozoides." },
+      { texto: "O ducto deferente transporta os espermatozoides do epidídimo rumo ao ducto ejaculatório.", resposta: "VERDADE", explicacao: "Verdade: o ducto deferente é o canal que conduz os espermatozoides durante o trajeto reprodutivo." },
+      { texto: "Espermatozoide e sêmen são exatamente a mesma coisa.", resposta: "MITO", explicacao: "Mito: o espermatozoide é uma célula reprodutiva; o sêmen é o fluido que reúne espermatozoides e secreções glandulares." },
+      { texto: "A próstata sozinha produz todo o líquido do sêmen.", resposta: "MITO", explicacao: "Mito: o sêmen é composto por secreções de diferentes glândulas (como vesículas seminais e próstata) junto aos espermatozoides." },
+      { texto: "A uretra masculina pode conduzir tanto a urina quanto o sêmen, em momentos distintos.", resposta: "VERDADE", explicacao: "Verdade: na anatomia masculina, a uretra atua na eliminação da urina e, na ejaculação, na passagem do sêmen." },
+      { texto: "A testosterona participa das mudanças da puberdade, como pelos corporais e mudança de voz.", resposta: "VERDADE", explicacao: "Verdade: a testosterona impulsiona características sexuais secundárias durante a puberdade." },
+      { texto: "Ter dúvidas ou fazer perguntas sobre o próprio corpo na adolescência é sinal de falta de maturidade.", resposta: "MITO", explicacao: "Mito: tirar dúvidas sobre o corpo e a saúde com fontes confiáveis é natural e faz parte do autocuidado." }
+    ];
+
+    const CARTAS_FEMININO = [
+      { texto: "Os ovários produzem hormônios e contêm ovócitos.", resposta: "VERDADE", explicacao: "Verdade: os ovários abrigam ovócitos e produzem hormônios como estrogênio e progesterona." },
+      { texto: "A menstruação acontece apenas durante a gravidez.", resposta: "MITO", explicacao: "Mito: a menstruação ocorre pela descamação do endométrio quando não há gestação." },
+      { texto: "A fecundação geralmente ocorre nas tubas uterinas.", resposta: "VERDADE", explicacao: "Verdade: o encontro dos gametas costuma ocorrer na ampola da tuba uterina." },
+      { texto: "O útero é o local onde o embrião normalmente se implanta e se desenvolve.", resposta: "VERDADE", explicacao: "Verdade: o embrião se fixa no endométrio e se desenvolve no útero durante a gestação." },
+      { texto: "A ovulação é a liberação de um espermatozoide pelo ovário.", resposta: "MITO", explicacao: "Mito: a ovulação é a liberação de um ovócito pelo ovário." },
+      { texto: "Todo ciclo menstrual dura obrigatoriamente 28 dias.", resposta: "MITO", explicacao: "Mito: a duração do ciclo menstrual varia de pessoa para pessoa e entre ciclos." },
+      { texto: "A vulva e a vagina são exatamente a mesma estrutura.", resposta: "MITO", explicacao: "Mito: a vulva reúne as estruturas genitais externas; a vagina é o canal interno." },
+      { texto: "O endométrio passa por transformações ao longo do ciclo menstrual.", resposta: "VERDADE", explicacao: "Verdade: os hormônios ovarianos regulam o espessamento e a descamação do endométrio." },
+      { texto: "As meninas já nascem com todos os ovócitos maduros.", resposta: "MITO", explicacao: "Mito: ao nascer, os ovócitos são imaturos e amadurecem ao longo das etapas biológicas." },
+      { texto: "A primeira menstruação recebe o nome de menarca.", resposta: "VERDADE", explicacao: "Verdade: a menarca é a primeira menstruação, marcando uma fase da puberdade." }
+    ];
+
+    let temaSelecionado = "MASCULINO";
+    let jogadorAtual = null;
+    let indiceAtual = 0;
+    let pontuacao = 0;
+
+    function obterCartasAtuais() {
+      return temaSelecionado === "MASCULINO" ? CARTAS_MASCULINO : CARTAS_FEMININO;
+    }
+
+    function selecionarTema(tema) {
+      temaSelecionado = tema;
+      const btnMasc = document.getElementById("btnTemaMasc");
+      const btnFem = document.getElementById("btnTemaFem");
+      const pill = document.getElementById("pillTemaInicio");
+
+      btnMasc.className = "btn-tema" + (tema === "MASCULINO" ? " ativo-masc" : "");
+      btnFem.className = "btn-tema" + (tema === "FEMININO" ? " ativo-fem" : "");
+      pill.textContent = tema === "MASCULINO" ? "Tema: Sistema Masculino" : "Tema: Sistema Feminino";
+    }
+
+    function lerRegistros() {
+      try {
+        const dados = localStorage.getItem(STORAGE_KEY);
+        return dados ? JSON.parse(dados) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function salvarRegistros(lista) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(lista));
+      } catch (e) {}
+    }
+
+    function atualizarContador() {
+      const lista = lerRegistros();
+      const total = lista.length;
+      document.getElementById("contadorInicio").textContent = "Jogadores: " + total;
+      document.getElementById("contadorFinal").textContent = "Total de jogadores: " + total;
+
+      const ul = document.getElementById("listaHistorico");
+      ul.innerHTML = "";
+      if (total === 0) {
+        ul.innerHTML = "<li>Nenhum jogador registrado ainda.</li>";
+        return;
+      }
+      lista.forEach(function (item, idx) {
+        const li = document.createElement("li");
+        li.textContent = (idx + 1) + ". " + item.nome + " (" + item.idade + " anos) - " + item.email + " [" + item.tema + "] - " + item.pontos + " pts";
+        ul.appendChild(li);
+      });
+    }
+
+    function iniciarJogo(event) {
+      if (event) event.preventDefault();
+      const nome = document.getElementById("campoNome").value.trim();
+      const idade = parseInt(document.getElementById("campoIdade").value, 10);
+      const email = document.getElementById("campoEmail").value.trim();
+      const erroEl = document.getElementById("erroMsg");
+
+      if (!nome || isNaN(idade) || idade < 1 || !email) {
+        erroEl.textContent = "Preencha nome, idade e e-mail para iniciar.";
+        return;
+      }
+
+      erroEl.textContent = "";
+      jogadorAtual = { nome: nome, idade: idade, email: email, tema: temaSelecionado };
+      indiceAtual = 0;
+      pontuacao = 0;
+
+      document.getElementById("labelJogador").textContent = "Jogador: " + nome;
+      document.getElementById("tituloJogoTema").textContent =
+        temaSelecionado === "MASCULINO"
+          ? "Mito ou Verdade? • Sistema Reprodutor Masculino"
+          : "Mito ou Verdade? • Sistema Reprodutor Feminino";
+      document.getElementById("telaInicio").style.display = "none";
+      document.getElementById("telaFinal").style.display = "none";
+      document.getElementById("telaJogo").style.display = "block";
+      carregarCarta();
+    }
+
+    function carregarCarta() {
+      const cartas = obterCartasAtuais();
+      const carta = cartas[indiceAtual];
+      document.getElementById("labelProgresso").textContent = "Carta " + (indiceAtual + 1) + " de " + cartas.length;
+      document.getElementById("labelPontos").textContent = "Pontos: " + pontuacao;
+      document.getElementById("textoCarta").textContent = carta.texto;
+      document.getElementById("btnMito").disabled = false;
+      document.getElementById("btnVerdade").disabled = false;
+
+      const fb = document.getElementById("caixaFeedback");
+      fb.className = "feedback";
+      fb.textContent = "";
+      fb.style.display = "none";
+      document.getElementById("btnProxima").style.display = "none";
+    }
+
+    function responderCarta(escolha) {
+      const carta = obterCartasAtuais()[indiceAtual];
+      document.getElementById("btnMito").disabled = true;
+      document.getElementById("btnVerdade").disabled = true;
+
+      const fb = document.getElementById("caixaFeedback");
+      if (escolha === carta.resposta) {
+        pontuacao += 10;
+        document.getElementById("labelPontos").textContent = "Pontos: " + pontuacao;
+        fb.className = "feedback acerto";
+        fb.innerHTML = "<strong>Acertou! (+10 pontos)</strong><br>" + carta.explicacao;
+      } else {
+        fb.className = "feedback erro";
+        fb.innerHTML = "<strong>Não foi dessa vez.</strong><br>" + carta.explicacao;
+      }
+      fb.style.display = "block";
+      document.getElementById("btnProxima").style.display = "block";
+    }
+
+    function avancarCarta() {
+      const cartas = obterCartasAtuais();
+      indiceAtual++;
+      if (indiceAtual < cartas.length) {
+        carregarCarta();
+      } else {
+        finalizarPartida();
+      }
+    }
+
+    function finalizarPartida() {
+      const cartas = obterCartasAtuais();
+      const lista = lerRegistros();
+      lista.push({
+        nome: jogadorAtual.nome,
+        idade: jogadorAtual.idade,
+        email: jogadorAtual.email,
+        tema: jogadorAtual.tema,
+        pontos: pontuacao
+      });
+      salvarRegistros(lista);
+      atualizarContador();
+
+      const maxPontos = cartas.length * 10;
+      document.getElementById("dadosJogadorFinal").textContent =
+        jogadorAtual.nome + " • " + jogadorAtual.idade + " anos • " + jogadorAtual.email;
+      document.getElementById("placarFinal").textContent = pontuacao + " / " + maxPontos + " pts";
+      document.getElementById("mensagemFinal").textContent =
+        pontuacao >= 70
+          ? "Excelente resultado! Você acertou a maioria das afirmações."
+          : "Participação concluída! Revise as explicações para reforçar os conceitos.";
+
+      document.getElementById("telaJogo").style.display = "none";
+      document.getElementById("telaFinal").style.display = "block";
+    }
+
+    function novoJogador() {
+      document.getElementById("formInicio").reset();
+      jogadorAtual = null;
+      atualizarContador();
+      document.getElementById("telaFinal").style.display = "none";
+      document.getElementById("telaJogo").style.display = "none";
+      document.getElementById("telaInicio").style.display = "block";
+    }
+
+    function zerarContador() {
+      localStorage.removeItem(STORAGE_KEY);
+      atualizarContador();
+    }
+
+    atualizarContador();
+  </script>
+</body>
+</html>
